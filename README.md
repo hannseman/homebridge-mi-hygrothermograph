@@ -1,6 +1,6 @@
-# homebridge-mi-hygrothermograph
+# homebridge-mi-hygrothermograph-hb2
 [![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
-[![npm](https://img.shields.io/npm/v/homebridge-mi-hygrothermograph.svg)](https://www.npmjs.com/package/homebridge-mi-hygrothermograph) ![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/hannseman/homebridge-mi-hygrothermograph/main.yml?branch=master) [![Coveralls github](https://img.shields.io/coveralls/github/hannseman/homebridge-mi-hygrothermograph/master.svg)](https://coveralls.io/github/hannseman/homebridge-mi-hygrothermograph?branch=master)
+[![npm](https://img.shields.io/npm/v/homebridge-mi-hygrothermograph-hb2.svg)](https://www.npmjs.com/package/homebridge-mi-hygrothermograph-hb2)
 
 [Homebridge](https://github.com/nfarina/homebridge) plugin for exposing measured temperature, humidity and plant metrics from Xiaomi sensors as [HomeKit](https://www.apple.com/ios/home/) accessories.
 
@@ -31,7 +31,7 @@ For more detailed information and descriptions for other platforms please see th
 ### Install homebridge and this plugin
 ```
 [sudo] npm install -g --unsafe-perm homebridge
-[sudo] npm install -g --unsafe-perm homebridge-mi-hygrothermograph
+[sudo] npm install -g --unsafe-perm homebridge-mi-hygrothermograph-hb2
 ```
 
 **Note:** depending on your platform you might need to run `npm install -g`  with root privileges.
@@ -53,17 +53,22 @@ Please see the [Noble documentation](https://github.com/noble/noble#running-with
 Update your Homebridge `config.json` file. See [config-sample.json](config-sample.json) for a complete example.
 
 ```json
-"accessories": [
+"platforms": [
     {
-      "accessory": "Hygrotermograph",
-      "name": "Temperature & Humidity"
+      "platform": "Hygrotermograph",
+      "accessories": [
+        {
+          "name": "Temperature & Humidity"
+        }
+      ]
     }
 ]
 ```
 
 | Key                     | Default             | Description                                                                                                                                                                                                 |
 |-------------------------|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `accessory`             |                     | Mandatory. The name provided to Homebridge. Must be "Hygrotermograph".                                                                                                                                      |
+| `platform`              |                     | Mandatory. The platform name provided to Homebridge. Must be "Hygrotermograph".                                                                                                                             |
+| `accessories`           | `[]`                | List of sensors to expose as HomeKit accessories.                                                                                                                                                           |
 | `type`                  | `"Hygrotermograph"` | Optional. The type of accessory. `"Hygrotermograph"` or `"MiFlora"`                                                                                                                                         |
 | `name`                  |                     | Mandatory. The name of this accessory. This will appear in your Home-app.                                                                                                                                   |
 | `address`               |                     | Optional. The address of the device. Used when running multiple devices.                                                                                                                                    |
@@ -102,22 +107,24 @@ The address is in the format of `4c:64:a8:d0:ae:65`.
 Update your Homebridge `config.json` and specify the `address` key:
 
 ```json
-"accessories": [
+"platforms": [
     {
-      "accessory": "Hygrotermograph",
-      "name": "Room 1",
-      "address": "4c:64:a8:d0:ae:65"
-    },
-    {
-      "accessory": "Hygrotermograph",
-      "name": "Room 2",
-      "address": "2c:34:b3:d4:a1:61"
-    },
-    {
-      "accessory": "Hygrotermograph",
-      "type": "MiFlora",
-      "name": "Garden",
-      "address": "2f:34:b5:d4:a2:20"
+      "platform": "Hygrotermograph",
+      "accessories": [
+        {
+          "name": "Room 1",
+          "address": "4c:64:a8:d0:ae:65"
+        },
+        {
+          "name": "Room 2",
+          "address": "2c:34:b3:d4:a1:61"
+        },
+        {
+          "type": "MiFlora",
+          "name": "Garden",
+          "address": "2f:34:b5:d4:a2:20"
+        }
+      ]
     }
 ]
 ```
@@ -140,11 +147,15 @@ that the accessory is not responsive by returning an error until it receives an 
 The default timeout is 15 minutes but can be changed by specifying the number of minutes under the `timeout` parameter in `config.json`:
 
 ```json
-"accessories": [
+"platforms": [
     {
-      "accessory": "Hygrotermograph",
-      "name": "Temperature & Humidity",
-      "timeout": 30
+      "platform": "Hygrotermograph",
+      "accessories": [
+        {
+          "name": "Temperature & Humidity",
+          "timeout": 30
+        }
+      ]
     }
 ]
 ```
@@ -319,6 +330,12 @@ Some hardware combinations are problematic and may cause weird troubles like sen
 
 ## Mi Flora Fertility level notice
 Soil Fertility measures in `μS/cm`. Plugin will expose it as a separate [Light sensor](https://developers.homebridge.io/#/service/LightSensor) and show `lux` instead, due to lack of suitable Characteristic types in HomeKit.
+
+## Credits
+
+Maintained by [Nicolas Lehmann](https://github.com/Niklas31).
+
+Originally created by [Hannes Ljungberg](https://github.com/hannseman).
 
 ## Legal
 

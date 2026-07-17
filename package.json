@@ -1,6 +1,6 @@
 {
-  "name": "homebridge-mi-hygrothermograph",
-  "version": "3.4.3",
+  "name": "homebridge-mi-hygrothermograph-hb2",
+  "version": "3.5.1",
   "description": "Homebridge plugin for Xiaomi Mi Bluetooth Temperature and Humidity Sensor",
   "main": "index.js",
   "scripts": {
@@ -8,7 +8,7 @@
     "coverage": "nyc report --reporter=cobertura",
     "lint": "eslint ."
   },
-  "author": "Hannes Ljungberg",
+  "author": "Nicolas Lehmann",
   "license": "MIT",
   "keywords": [
     "homebridge-plugin",
@@ -20,12 +20,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/hannseman/homebridge-mi-hygrothermograph"
+    "url": "git+https://github.com/Niklas31/homebridge-mi-hygrothermograph-hb2.git"
   },
   "bugs": {
-    "url": "https://github.com/hannseman/homebridge-mi-hygrothermograph/issues"
+    "url": "https://github.com/Niklas31/homebridge-mi-hygrothermograph-hb2/issues"
   },
-  "homepage": "https://github.com/hannseman/homebridge-mi-hygrothermograph#readme",
+  "homepage": "https://github.com/Niklas31/homebridge-mi-hygrothermograph-hb2#readme",
   "files": [
     "index.js",
     "config-sample.json",
